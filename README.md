@@ -8,9 +8,8 @@
 
 - **全局悬浮桌宠**：常驻 SpringBoard 顶层透明窗口（不拦截空白区域触控），无论在桌面还是应用内都可陪伴显示。
 - **双服装切换与分层骨骼动画**：内置常服与贺岁冬装素材，支持待机、走动、拖拽、摸头、开心/傲娇反应与特效粒子（`HagemiFXView`）。
-- **定制语音包与声音开关**：内置语音播放模块（`HagemiVoicePlayer`），支持在系统设置中一键开启/关闭语音，不打断系统其他音频。
 - **互动对话与 AI 聊天**：支持点击互动台词气泡（`HagemiLines`）与可选的 AI 聊天接口接入（`HagemiChatClient`）。
-- **系统设置面板**：在系统「设置 -> HagemiPet」中调整启用开关、服装、缩放尺寸、语音开关及互动选项。
+- **系统设置面板**：在系统「设置 -> HagemiPet」中调整启用开关、服装、缩放尺寸及互动选项。
 
 ## 环境要求
 
@@ -38,12 +37,11 @@
 │   ├── HagemiRigLoader.h/.m          # 角色资源与服装图层加载器
 │   ├── HagemiFXView.h/.m             # 互动粒子与表情特效层
 │   ├── HagemiLines.h/.m              # 互动台词库
-│   ├── HagemiVoicePlayer.h/.m        # AVFoundation 语音播放器
 │   ├── HagemiChatClient.h/.m         # 可选 AI 对话客户端
 │   ├── HagemiPrefs.h/.m              # 偏好设置读取与热更新
 │   └── HagemiLog.h/.m                # 调试日志
 ├── hagemipetprefs/             # PreferenceLoader 系统设置面板
-├── layout/                     # 资源包（立绘、贴图、语音与偏好入口）
+├── layout/                     # 资源包（立绘、贴图与偏好入口）
 ├── LICENSE                     # 开源协议
 └── NOTICE.md                   # 上游开源项目与美术版权声明
 ```

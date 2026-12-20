@@ -19,11 +19,10 @@
 | `Sources/HagemiRigLoader.h/.m` | 从 Rootless 资源目录加载常服/贺岁冬装等图层资源。 |
 | `Sources/HagemiFXView.h/.m` | 渲染互动粒子/表情特效。 |
 | `Sources/HagemiLines.h/.m` | 内置中文互动台词集合。 |
-| `Sources/HagemiVoicePlayer.h/.m` | 基于 `AVFoundation` 播放内置语音包，受设置中的语音开关控制，配置音频会话为不抢占系统媒体播放。 |
 | `Sources/HagemiChatClient.h/.m` | 可选的远程对话接口封装。 |
 | `Sources/HagemiPrefs.h/.m` | 读写插件偏好配置并监听变更通知。 |
 | `hagemipetprefs/` | PreferenceLoader 设置面板（`HPRootListController` + `Resources/Root.plist`）。 |
-| `layout/Library/Application Support/...` | 角色立绘/图层素材与语音文件，Theos Rootless 打包时自动映射到 `/var/jb/Library/...`。 |
+| `layout/Library/Application Support/...` | 角色立绘/图层素材，Theos Rootless 打包时自动映射到 `/var/jb/Library/...`。 |
 
 ## 3. 强制工程约束
 

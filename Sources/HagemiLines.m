@@ -1,14 +1,7 @@
 #import "HagemiLines.h"
 
-static NSString *gLastSpokenLineKey = nil;
 
 @implementation HagemiLines
-
-+ (nullable NSString *)consumeLastKey {
-    NSString *k = gLastSpokenLineKey;
-    gLastSpokenLineKey = nil;
-    return k;
-}
 
 + (NSDictionary<NSString *, NSArray<NSString *> *> *)zhsLines {
     static NSDictionary *dict = nil;
@@ -189,7 +182,6 @@ static NSString *gLastSpokenLineKey = nil;
 }
 
 + (NSString *)randomLineForKey:(NSString *)key language:(NSString *)language {
-    gLastSpokenLineKey = [key copy];
     NSDictionary *table = [language isEqualToString:@"en"] ? [self enLines] : [self zhsLines];
     NSArray<NSString *> *list = table[key];
     if (list.count == 0) return @"";

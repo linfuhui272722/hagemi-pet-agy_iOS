@@ -3,7 +3,6 @@
 @interface HagemiLines : NSObject
 
 + (NSString *)randomLineForKey:(NSString *)key language:(NSString *)language;
-+ (nullable NSString *)consumeLastKey;
 + (NSString *)greetingKeyForCurrentTime;
 + (nullable NSString *)festivalKeyForCurrentDate;
 + (NSString *)personaPromptForLanguage:(NSString *)language;

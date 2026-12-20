@@ -13,7 +13,6 @@ extern NSString *const kHagemiPrefsChangedNotification;
 @property (nonatomic, assign) CGFloat petOpacity;       // 0.3..1.0
 @property (nonatomic, assign) BOOL showOnLockScreen;
 @property (nonatomic, assign) BOOL enableSpeechBubbles;
-@property (nonatomic, assign) BOOL enableVoice;
 @property (nonatomic, assign) BOOL enableIdleVignettes;
 @property (nonatomic, assign) BOOL enableParticles;
 
@@ -41,7 +40,6 @@ extern NSString *const kHagemiPrefsChangedNotification;
 - (void)saveRuntimeState;
 - (void)setValue:(id)value forPrefKey:(NSString *)key;
 - (NSString *)artRootPath;
-- (NSString *)voiceRootPath;
 - (NSString *)resolvedOutfitName; // Returns @"winter" or @"default"
 - (NSInteger)affinityLevel;
 - (NSString *)moodStatusBadge;

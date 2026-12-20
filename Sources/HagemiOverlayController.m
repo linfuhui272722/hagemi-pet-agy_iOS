@@ -2,7 +2,6 @@
 #import "HagemiPetView.h"
 #import "HagemiPrefs.h"
 #import "HagemiLines.h"
-#import "HagemiVoicePlayer.h"
 #import "HagemiChatClient.h"
 #import "HagemiRigLoader.h"
 #import "HagemiLog.h"
@@ -891,10 +890,6 @@ static HagemiOverlayController *gSharedOverlay = nil;
 #pragma mark - Speech Bubble (Silent Text Only)
 
 - (void)say:(NSString *)text duration:(NSTimeInterval)duration {
-    NSString *voiceKey = [HagemiLines consumeLastKey];
-    if (voiceKey.length > 0 && [HagemiPrefs sharedPrefs].enableVoice) {
-        [[HagemiVoicePlayer sharedPlayer] playForKey:voiceKey];
-    }
     if (![HagemiPrefs sharedPrefs].enableSpeechBubbles || text.length == 0) return;
 
     [self.bubbleHideTimer invalidate];

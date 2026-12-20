@@ -54,7 +54,7 @@ static HagemiPrefs *gSharedPrefs = nil;
     NSUserDefaults *defaults = [[NSUserDefaults alloc] initWithSuiteName:kHagemiPrefsDomain];
     NSDictionary *udDict = [defaults dictionaryRepresentation];
     NSArray *keys = @[@"enabled", @"outfitMode", @"language", @"petHeight", @"petOpacity",
-                      @"showOnLockScreen", @"enableSpeechBubbles", @"enableVoice", @"enableIdleVignettes",
+                      @"showOnLockScreen", @"enableSpeechBubbles", @"enableIdleVignettes",
                       @"enableParticles", @"geminiAPIKey", @"geminiModel", @"geminiBaseURL"];
     for (NSString *k in keys) {
         if (udDict[k] != nil && merged[k] == nil) {
@@ -81,7 +81,6 @@ static HagemiPrefs *gSharedPrefs = nil;
 
     self.showOnLockScreen = dict[@"showOnLockScreen"] ? [dict[@"showOnLockScreen"] boolValue] : NO;
     self.enableSpeechBubbles = dict[@"enableSpeechBubbles"] ? [dict[@"enableSpeechBubbles"] boolValue] : YES;
-    self.enableVoice = dict[@"enableVoice"] ? [dict[@"enableVoice"] boolValue] : YES;
     self.enableIdleVignettes = dict[@"enableIdleVignettes"] ? [dict[@"enableIdleVignettes"] boolValue] : YES;
     self.enableParticles = dict[@"enableParticles"] ? [dict[@"enableParticles"] boolValue] : YES;
 
@@ -161,13 +160,6 @@ static HagemiPrefs *gSharedPrefs = nil;
     return jbPath;
 }
 
-- (NSString *)voiceRootPath {
-    NSString *jbPath = ROOT_PATH_NS(@"/Library/Application Support/HagemiPet/voice");
-    if ([[NSFileManager defaultManager] fileExistsAtPath:jbPath]) return jbPath;
-    NSString *fallback = @"/Library/Application Support/HagemiPet/voice";
-    if ([[NSFileManager defaultManager] fileExistsAtPath:fallback]) return fallback;
-    return jbPath;
-}
 
 - (NSString *)resolvedOutfitName {
     if ([self.outfitMode isEqualToString:@"winter"]) return @"winter";
