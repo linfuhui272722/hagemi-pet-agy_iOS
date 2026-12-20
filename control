@@ -1,0 +1,9 @@
+Package: com.namiu.hagemipet
+Name: HagemiPet (哈基米桌宠)
+Version: 1.6.0
+Architecture: iphoneos-arm64
+Description: 无根越狱 iOS/iPadOS 全局悬浮 Gemini 猫娘桌宠（含贺岁冬装与常服、定制三岁幼崽语音包与声音开关、分层动画与触控交互）。基于开源项目 KCFindstr/hagemi-pet-agy 移植。
+Maintainer: Namiu
+Author: Namiu (Original Art & Logic: KCFindstr, ZipZipPipe, 白芷芷芷芷芷芷)
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 14.0)

@@ -1,0 +1,38 @@
+name: Build HagemiPet Rootless DEB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos & iOS SDK
+        run: |
+          export THEOS="$HOME/theos"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          curl -fsSL -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz || \
+            curl -fsSL -o /tmp/sdk.tar.xz https://github.com/theos/sdks/archive/refs/heads/master.tar.gz
+          tar -xf /tmp/sdk.tar.xz -C "$THEOS/sdks"
+          if [ -d "$THEOS/sdks/sdks-master" ]; then
+            mv "$THEOS/sdks/sdks-master"/*.sdk "$THEOS/sdks/" 2>/dev/null || true
+          fi
+          brew install ldid dpkg
+
+      - name: Build Rootless .deb
+        run: |
+          export THEOS="$HOME/theos"
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          ls -lh packages/
+
+      - name: Upload .deb Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HagemiPet-rootless-deb
+          path: packages/*.deb

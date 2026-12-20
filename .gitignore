@@ -1,20 +1,6 @@
-# Dependencies and local data
-node_modules/
-.dev-data/
-.venv/
-venv/
-__pycache__/
-*.pyc
-
-# Logs and temporary files
-*.log
-*.tmp
-
-# Editors and operating systems
-.vscode/
-.idea/
+.theos/
+obj/
+packages/
+*.deb
+*.zip
 .DS_Store
-Thumbs.db
-
-# Local tool settings
-.claude/

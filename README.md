@@ -1,251 +1,63 @@
-<div align="center">
+# HagemiPet for iOS / iPadOS (哈基米桌宠)
 
-<img src="assets/logo.png" width="112" alt="Hagemi">
+适用于越狱 iOS / iPadOS（Rootless / 无根越狱，iOS 14.0 – 15.x+，支持 `arm64` / `arm64e`）的全局悬浮 Gemini 猫娘桌宠插件，基于开源项目 [KCFindstr/hagemi-pet-agy](https://github.com/KCFindstr/hagemi-pet-agy) 移植并深度适配移动端。
 
-# Hagemi Pet for Antigravity
+> 本项目为 AI 辅助移植与开发项目，面向 AI Agent 的架构说明与编译约束详见 [AGENT.md](./AGENT.md)。
 
-A chibi Gemini catgirl who lives in your [Antigravity](https://antigravity.google) window, watches your agents work, and has opinions about it.
+## 主要特性
 
-**English** · [简体中文](README.zh-CN.md)
+- **全局悬浮桌宠**：常驻 SpringBoard 顶层透明窗口（不拦截空白区域触控），无论在桌面还是应用内都可陪伴显示。
+- **双服装切换与分层骨骼动画**：内置常服与贺岁冬装素材，支持待机、走动、拖拽、摸头、开心/傲娇反应与特效粒子（`HagemiFXView`）。
+- **定制语音包与声音开关**：内置语音播放模块（`HagemiVoicePlayer`），支持在系统设置中一键开启/关闭语音，不打断系统其他音频。
+- **互动对话与 AI 聊天**：支持点击互动台词气泡（`HagemiLines`）与可选的 AI 聊天接口接入（`HagemiChatClient`）。
+- **系统设置面板**：在系统「设置 -> HagemiPet」中调整启用开关、服装、缩放尺寸、语音开关及互动选项。
 
-<img src="docs/media/hello.webp" width="288" alt="Hagemi waves hello">
+## 环境要求
 
-</div>
+- 设备：iPad / iPhone（已在 iPad Air 5 / M1 `arm64e` + iPadOS 15.5 实机验证）
+- 越狱环境：Rootless 无根越狱（Dopamine / ElleKit 等，`/var/jb`）
+- 依赖：`mobilesubstrate (>= 0.9.5000)`、`preferenceloader`、`firmware (>= 14.0)`
 
-## She works alongside you
+## 安装方法
 
-<table>
-<tr>
-<td width="300" align="center"><img src="docs/media/work.webp" width="240" alt="Reading, writing, running, searching and drawing"></td>
-<td>
+1. 前往本仓库 [Releases](https://github.com/linfuhui272722/hagemi-pet-agy_iOS/releases) 下载最新版 `.deb` 安装包（`com.namiu.hagemipet_*_iphoneos-arm64.deb`）。
+2. 通过 **Sileo** 或 **Filza** 安装 `.deb`。
+3. 注销（Respring）后即可在屏幕看到哈基米桌宠，可在「设置 -> HagemiPet」中调整参数。
 
-**She acts out what your agent is doing.** Reading files, writing code, running commands, searching the web, drawing images: each has its own pose. When an agent is stuck waiting for your answer, she waves you over.
+## 目录结构
 
-</td>
-</tr>
-<tr>
-<td width="300" align="center"><img src="docs/media/reactions.webp" width="280" alt="Cheering, showing off and apologizing"></td>
-<td>
-
-**She reacts when a job ends.** A cheer for a finished task, a victory spin after a big one, and a flustered apology when something breaks, even when it was not her fault.
-
-</td>
-</tr>
-<tr>
-<td width="300" align="center"><img src="docs/media/subagents.webp" width="270" alt="Tiny clones for each subagent"></td>
-<td>
-
-**Subagents are tiny Hagemis.** Each running subagent gets a little clone floating beside her. Run a lot of them and she gets very smug about it.
-
-</td>
-</tr>
-</table>
-
-## She keeps an eye on your quota
-
-<table>
-<tr>
-<td width="300" align="center"><img src="docs/media/quota.webp" width="240" alt="Running low on dried fish, then a refill"></td>
-<td>
-
-**Quota is her dried fish.** As it runs low she droops and her fish dish appears, emptier as it drains. When the quota is about to reset she perks up, and when it refills: a gift box and a shower of fish.
-
-</td>
-</tr>
-<tr>
-<td width="300" align="center"><img src="docs/media/status.webp" width="230" alt="Status panel with quota, the current chat and agents"></td>
-<td>
-
-**Hover over her** to see how much quota is left and when it resets, then the chat you are in: how full its context is, how fast the model is writing, how long it takes to start, and how many steps this turn has taken. Below that, how many agents are running.
-
-</td>
-</tr>
-</table>
-
-## She has feelings
-
-<table>
-<tr>
-<td width="300" align="center"><img src="docs/media/touch.webp" width="240" alt="Head pats, pokes and a sulk"></td>
-<td>
-
-**Pat her head** and she purrs. **Poke her** and she goes from surprised to annoyed to puffed up to red hot, then sulks and ignores you. A head pat makes up for it.
-
-</td>
-</tr>
-<tr>
-<td width="300" align="center"><img src="docs/media/drag.webp" width="360" alt="Dragging and throwing her"></td>
-<td>
-
-**Drag her anywhere.** Her hair and tail trail behind her. Throw her and she glides and bounces off the edges. Shake her hard and she gets dizzy.
-
-</td>
-</tr>
-<tr>
-<td width="300" align="center"><img src="docs/media/dock.webp" width="140" alt="Peeking from the window edge"></td>
-<td>
-
-**Tuck her into a window edge** and she hides there, peeking out when your cursor comes close.
-
-</td>
-</tr>
-</table>
-
-## She knows what time it is
-
-- A different greeting for morning, noon, afternoon, evening and night.
-- Up past 1am? She will tell you to sleep. Working for two hours straight? Time to stretch.
-- Festival outfits on Halloween, Christmas, New Year, Chinese New Year, the Lantern, Dragon Boat and Mid-Autumn festivals, and National Day.
-- A winter outfit from December 20 to February 20. Pick either outfit at any time in her settings, under Pet, and she keeps it on.
-- Switch your agent to Claude or GPT and she gets jealous. Switch back and all is forgiven.
-
-## She speaks English and 简体中文
-
-<table>
-<tr>
-<td width="300" align="center"><img src="docs/media/language.webp" width="270" alt="A comment in Chinese"></td>
-<td>
-
-She follows Antigravity's language by default, or you can pick one.
-
-</td>
-</tr>
-</table>
-
-## Chat with her
-
-<p align="center"><img src="docs/media/chat.webp" width="400" alt="Chatting with her in the chat window"></p>
-
-Right-click her and choose **💬 Chat with Hagemi…**. Ask about your quota, your agents, or nothing in particular. She remembers the last 20 messages until you clear the chat. While she thinks she strikes a thinking pose, and she hops when she answers.
-
-- **It uses your Antigravity models by default,** so there is no API key to set up. She tries the models in your list (**Settings → AI**) in order. If one is out of quota, rate-limited or overloaded, the next one takes over the whole conversation, and she tells you who answered. Click the model name in the chat header to switch at once; it moves to the top of your list. If you switch **AI source** to a custom provider under **Settings → AI**, chat messages and screenshots go to that provider instead.
-- **📷 Look at screen** sends her a picture of your screen with the next message. It works when she floats on your desktop or over the app window. From inside the side pane she cannot see out.
-- **Enter** sends, **Shift+Enter** starts a new line and **Esc** closes. Clicking elsewhere leaves the chat open, so you can read code while you talk.
-
-Chat messages count toward your normal quota, like any other request. Her AI comment limits do not apply to chat, since you choose when to send.
-
-## Install
-
-You need the Antigravity **desktop app**. She does not appear in the CLI, the IDE extensions or the Remote Control web client.
-
-Install her with the Antigravity CLI:
-
-```bash
-agy plugin install https://github.com/KCFindstr/hagemi-pet-agy
+```text
+.
+├── Makefile                    # Theos 根构建脚本（rootless, arm64 + arm64e）
+├── control                     # Debian 打包元数据（com.namiu.hagemipet）
+├── HagemiPet.plist             # Substrate 注入过滤器（SpringBoard）
+├── Tweak.xm                    # SpringBoard 启动与悬浮窗初始化 Hook
+├── Sources/
+│   ├── HagemiOverlayController.h/.m  # 全局悬浮窗容器、拖拽吸附、手势与状态机
+│   ├── HagemiPetView.h/.m            # 角色分层视图与帧/骨骼动画驱动
+│   ├── HagemiRigLoader.h/.m          # 角色资源与服装图层加载器
+│   ├── HagemiFXView.h/.m             # 互动粒子与表情特效层
+│   ├── HagemiLines.h/.m              # 互动台词库
+│   ├── HagemiVoicePlayer.h/.m        # AVFoundation 语音播放器
+│   ├── HagemiChatClient.h/.m         # 可选 AI 对话客户端
+│   ├── HagemiPrefs.h/.m              # 偏好设置读取与热更新
+│   └── HagemiLog.h/.m                # 调试日志
+├── hagemipetprefs/             # PreferenceLoader 系统设置面板
+├── layout/                     # 资源包（立绘、贴图、语音与偏好入口）
+├── LICENSE                     # 开源协议
+└── NOTICE.md                   # 上游开源项目与美术版权声明
 ```
 
-She lives in a side pane. To open it, choose **Extensions → Hagemi** from the **⋯** menu in the title bar, or from the **+** menu beside the side pane's tabs. She is listed within about 30 seconds of installing. If she is not, restart Antigravity once.
+## 编译说明
 
-To remove her, turn her off first, then uninstall:
-
-```bash
-agy plugin disable hagemi-pet-agy
-```
+在已配置 Theos 与 `iPhoneOS15.6.sdk` 的环境中运行：
 
 ```bash
-agy plugin uninstall hagemi-pet-agy
+make package FINALPACKAGE=1
 ```
 
-Her settings are kept in case she comes back.
+> 若在 Linux 环境下交叉编译 `arm64e` 并部署到 iOS 15.x（M1/A12+）设备，请参考 [AGENT.md](./AGENT.md) 中的 `arm64e` 指针签名与 `ldid` 后处理流程。
 
-### She vanished after Antigravity updated?
+## 致谢与版权声明
 
-Copies installed before this fix cannot get into Antigravity 2.33 or later, so they cannot show you their update card either. Reinstall her once, and from then on she updates herself:
-
-```bash
-agy plugin disable hagemi-pet-agy
-```
-
-```bash
-agy plugin uninstall hagemi-pet-agy
-```
-
-```bash
-agy plugin install https://github.com/KCFindstr/hagemi-pet-agy
-```
-
-Her settings are kept.
-
-### Let her float on your desktop
-
-She can leave the pane and float anywhere on your desktop, over every app, in her own see-through window. Right-click her and choose **🪟 Float on the desktop…**, then **✨ Set up floating pet** in the card that opens. The one-time download is about 110 MB. It is the official [Electron](https://www.electronjs.org) build, checked against its published checksum, and it goes into her data folder, never into the plugin or your projects. The card also shows a command you can run yourself instead.
-
-- Clicks go through to whatever is under the window, except on her and her panels.
-- **Ctrl+Alt+H** (**⌃⌥H** on macOS) shows or hides her. If another app already uses it, she takes **Ctrl+Alt+Shift+H** instead, and her settings show which. Her tray icon can also move her to another display.
-- While she floats, the side pane shows a small card to chat, open settings or call her back. **Back to the side pane** in her menu does the same.
-- She closes with Antigravity, and comes back with it.
-
-### Let her float over the whole window
-
-Up to version 2.32, Antigravity opened a local debugging port, and she used it to float anywhere in the window. From 2.33 that port is off unless you start the app with `--remote-debugging-port=0`. When it is on, she leaves the pane and floats over the window again by herself:
-
-- **Windows:** add ` --remote-debugging-port=0` to the end of **Target** in your Antigravity shortcut's properties.
-- **macOS:** `open -a Antigravity --args --remote-debugging-port=0`
-- **Linux:** `antigravity --remote-debugging-port=0`
-
-This is optional, and it has a cost: while the port is open, any program on your computer can control the Antigravity window, including your signed-in session. That is why Antigravity turned it off. Only do it on a computer you trust.
-
-## AI comments
-
-Most of what she says is written by hand. For bigger moments, like a finished job, a failure or a quota change, she can ask a model for a fresh comment instead, marked with ✦. By default this uses your Antigravity account and counts toward your normal quota, with no API key to set up. Under **Settings → AI → AI source**, you can also switch both comments and chat to a custom **OpenAI-compatible**, **Anthropic**, or **Gemini** API (including local servers such as Ollama or LM Studio).
-
-The defaults are generous but capped:
-
-- **Models:** Gemini 4 Hydrogen (Low). Under **Settings → AI** you can list several models in the order to try them, for comments and chat alike. When one is out of quota (it rests 10 minutes), overloaded (2 minutes) or gone (6 hours), the next one answers. A sign-in or request error stops at once instead. After your list, she tries other Gemini models with quota left, unless you turn that off.
-- **Custom providers:** Each provider saves its own Base URL, API key, and model under **Settings → AI**, and **Test API connection** checks the setup. You can also set the `HAGEMI_API_KEY` environment variable instead of saving a key. Any API key you enter in Settings is saved in plain text in her local `settings.json` file (it is never sent back to the renderer UI). Rate limits and the daily token budget still apply to custom comments; the Antigravity quota cutoff does not.
-- **How often:** at most one comment every 2 minutes, 30 an hour and 300 a day.
-- **Token budget:** 200,000 a day (estimated, including prompts and replies).
-- **When:** only while the Antigravity window is in front. A model whose quota is below 10% is skipped.
-- **Repeats:** never the same situation twice within 6 hours.
-
-Turn AI off and she keeps every hand-written line.
-
-### What the model sees
-
-Set this under _What she can see_:
-
-- **Only numbers and tool names:** counts, durations, quota and the time.
-- **Also chat titles.**
-- **Also short excerpts** (default): up to about 200 characters of your last message and 1000 of the agent's. Code blocks, links, file paths, long blobs and anything shaped like a credential are removed first.
-
-Excerpts go to the model you selected, which may not be the one the conversation uses. When you choose a custom provider, comment excerpts, chat messages, and screenshots (**📷 Look at screen**) are sent directly to that provider's endpoint instead of Antigravity. Keystroke _timing_ is used to avoid talking over you; the keys themselves are never read. Nothing is stored except her settings (including any custom API key in plain text) and the daily tally.
-
-## Settings
-
-Right-click her for quick options, or choose **Settings…** for everything: language, size, animation quality, how chatty she is, whether she follows your cursor, the AI limits, and extra notes for her personality. Double-click her to make her say something.
-
-**Quota hover delay** controls how long you hover before the quota overlay opens: 0–10,000 ms, with a default of 650 ms. Set it to **0** to open instantly.
-
-**She keeps herself up to date.** She looks for a new GitHub release on startup and every 6 hours, installs it, and briefly restarts, keeping your settings and AI tally. Then she tells you which version she is now. To choose the moment yourself, turn off **Install new releases by myself**: **🐾 Check for updates…** in her right-click menu opens the update card, and **✨ Update me!** installs. Turn off **Check for updates every 6 hours** to check only by hand.
-
-Updating herself needs a GitHub-installed copy and Git on your PATH. Local edits and separate local commits are protected; development checkouts and copies installed with `npm run install:local` should be updated manually.
-
-<p align="center">
-<img src="docs/media/menu.webp" width="250" alt="Right-click menu">&nbsp;&nbsp;&nbsp;
-<img src="docs/media/settings.webp" width="360" alt="Settings panel">
-</p>
-
-## Good to know
-
-- She lives in the desktop app. She keeps watching on your computer while you use Remote Control, but showing her in its web client would need a separate browser companion. See the [compatibility findings](docs/DEVELOPMENT.md#remote-control).
-- She watches from the side, so she never slows your agents down.
-- On the desktop she has her own window and keeps about the memory of one browser tab. Call her back to the pane to free it.
-- She relies on parts of Antigravity that are not officially documented, so an Antigravity update could stop her from appearing or reacting. Nothing else in the app depends on her.
-- Tested on Windows. macOS and Linux should work but have not been tried yet.
-
-## All her poses
-
-![Hagemi's poses](docs/poses.webp)
-
-Curious how she works, or want to change her? See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-
-## Credits
-
-Inspired by [CrossPet](https://github.com/lokicorvus/crosspet) by lokicorvus and contributors, a desktop pet that acts out what your AI is doing. CrossPet's code is under the [MIT License](https://github.com/lokicorvus/crosspet/blob/main/LICENSE) and its artwork, including the character art used here, is under [CC BY-NC-SA 4.0](https://github.com/lokicorvus/crosspet/blob/main/characters/LICENSE.md). You can also read this in the app: right-click her and choose **Settings…**.
-
-## License
-
-- **Code:** [MIT](LICENSE).
-- **Art:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), from [CrossPet](https://github.com/lokicorvus/crosspet).
-
-This is an unofficial fan project, not affiliated with Google. Thanks to lokicorvus and the CrossPet contributors for the art!
+本项目基于 [KCFindstr/hagemi-pet-agy](https://github.com/KCFindstr/hagemi-pet-agy) 移植，原始角色美术与设定版权归原作者（KCFindstr、ZipZipPipe、白芷芷芷芷芷芷 等）所有，详情请参阅 [LICENSE](./LICENSE) 与 [NOTICE.md](./NOTICE.md)。
